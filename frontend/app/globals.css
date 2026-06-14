@@ -1,0 +1,206 @@
+@import "@xyflow/react/dist/style.css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 210 20% 98%;
+  --foreground: 220 24% 12%;
+  --panel: 0 0% 100%;
+  --panel-subtle: 210 29% 97%;
+  --muted: 210 18% 93%;
+  --muted-foreground: 217 12% 42%;
+  --accent: 168 45% 91%;
+  --accent-foreground: 174 68% 18%;
+  --primary: 220 68% 34%;
+  --primary-foreground: 0 0% 100%;
+  --destructive: 0 68% 48%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 214 18% 84%;
+  --input: 214 18% 84%;
+  --ring: 220 68% 34%;
+}
+
+.theme-green {
+  --background: 150 22% 5%;
+  --foreground: 143 35% 91%;
+  --panel: 150 18% 8%;
+  --panel-subtle: 150 15% 11%;
+  --muted: 150 14% 15%;
+  --muted-foreground: 145 12% 66%;
+  --accent: 150 42% 17%;
+  --accent-foreground: 142 78% 76%;
+  --primary: 144 76% 43%;
+  --primary-foreground: 150 30% 5%;
+  --destructive: 0 72% 55%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 150 18% 20%;
+  --input: 150 18% 24%;
+  --ring: 144 76% 43%;
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+textarea,
+select {
+  color: inherit;
+}
+
+::placeholder {
+  color: hsl(var(--muted-foreground));
+}
+
+.react-flow__node {
+  border-radius: 8px;
+}
+
+.react-flow__pane {
+  background: hsl(var(--panel));
+}
+
+.react-flow__handle {
+  opacity: 0;
+}
+
+.react-flow__edge-path {
+  stroke: hsl(var(--muted-foreground));
+}
+
+.react-flow__controls {
+  box-shadow: none;
+}
+
+.react-flow__controls-button {
+  background: hsl(var(--panel));
+  border-color: hsl(var(--border));
+  color: hsl(var(--foreground));
+}
+
+.react-flow__controls-button svg {
+  fill: currentColor;
+}
+
+.orgai-float {
+  animation: orgai-float 7s ease-in-out infinite;
+}
+
+.orgai-orbit {
+  animation: orgai-orbit 18s linear infinite;
+}
+
+.orgai-orbit-reverse {
+  animation: orgai-orbit 24s linear infinite reverse;
+}
+
+.orgai-pulse-node {
+  animation: orgai-pulse 3.8s ease-in-out infinite;
+}
+
+.orgai-pulse-node:nth-child(odd) {
+  animation-delay: 0.8s;
+}
+
+.orgai-eye {
+  animation: orgai-blink 4.5s infinite;
+}
+
+.orgai-eye-delay {
+  animation-delay: 0.08s;
+}
+
+.orgai-signal-line::after {
+  animation: orgai-signal 3.2s ease-in-out infinite;
+  background: linear-gradient(90deg, transparent, #73e6a0, transparent);
+  content: "";
+  height: 1px;
+  left: 0;
+  position: absolute;
+  top: 0;
+  width: 120px;
+}
+
+.orgai-signal-delay::after {
+  animation-delay: 1.3s;
+}
+
+@keyframes orgai-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0);
+  }
+}
+
+@keyframes orgai-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orgai-pulse {
+  0%,
+  100% {
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 18px 42px rgba(115, 230, 160, 0.22);
+    transform: scale(1.06);
+  }
+}
+
+@keyframes orgai-blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.12);
+  }
+}
+
+@keyframes orgai-signal {
+  0% {
+    opacity: 0;
+    transform: translateX(-120px);
+  }
+  20%,
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(920px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orgai-float,
+  .orgai-orbit,
+  .orgai-orbit-reverse,
+  .orgai-pulse-node,
+  .orgai-eye,
+  .orgai-signal-line::after {
+    animation: none;
+  }
+}
